@@ -9,6 +9,7 @@ int cariMataUang(char mataUang[][10], char cari[]);
 float konversi(float rupiah, float kurs);
 void sortKurs(char mataUang[][10], float kurs[]);
 void simpanKeFile(char mataUang[], float rupiah, float hasil);
+int i, j;
 
 int main() {
     char mataUang[MAX][10] = {"USD", "EUR", "JPY", "SGD", "AUD"};
@@ -71,14 +72,14 @@ int main() {
 // Menampilkan daftar mata uang
 void tampilMataUang(char mataUang[][10], float kurs[]) {
     printf("\nDaftar Mata Uang:\n");
-    for (int i = 0; i < MAX; i++) {
+    for (i = 0; i < MAX; i++) {
         printf("%d. %s - Rp %.2f\n", i + 1, mataUang[i], kurs[i]);
     }
 }
 
 // Mencari mata uang (Linear Search)
 int cariMataUang(char mataUang[][10], char cari[]) {
-    for (int i = 0; i < MAX; i++) {
+    for (i = 0; i < MAX; i++) {
         if (strcmp(mataUang[i], cari) == 0) {
             return i;
         }
@@ -96,8 +97,8 @@ void sortKurs(char mataUang[][10], float kurs[]) {
     float tempKurs;
     char tempNama[10];
 
-    for (int i = 0; i < MAX - 1; i++) {
-        for (int j = 0; j < MAX - i - 1; j++) {
+    for (i = 0; i < MAX - 1; i++) {
+        for (j = 0; j < MAX - i - 1; j++) {
             if (kurs[j] > kurs[j + 1]) {
                 tempKurs = kurs[j];
                 kurs[j] = kurs[j + 1];
@@ -119,4 +120,5 @@ void simpanKeFile(char mataUang[], float rupiah, float hasil) {
         fclose(file);
     }
 }
+
 
